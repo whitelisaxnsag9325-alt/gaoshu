@@ -94,6 +94,26 @@ button.deleteRound svg{height:18px;width:18px}
 button.deleteRound:hover:not(:disabled){background:var(--badbg)}
 button.danger,button.danger:hover:not(:disabled){background:var(--bad);color:var(--paper)}
 
+button.brand{padding:0;gap:10px;min-width:0;text-align:left;justify-content:flex-start;line-height:1.2;border-radius:11px}
+button.brand:hover:not(:disabled){background:transparent}
+.brand>span{display:grid;gap:3px;min-width:0}
+.brand strong{display:flex;align-items:center;gap:3px}
+.brand strong span{display:block;max-width:min(19vw,9em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand svg{color:var(--sub)}
+.brand img{flex-shrink:0}
+.appVersion{display:block;letter-spacing:.045em;font-size:.75rem;line-height:1.15;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+#net.updateReady{color:var(--blue);background:var(--tint)}
+#net.updateReady svg{color:inherit}
+.versionLine{font-variant-numeric:tabular-nums;font-size:1.12rem}
+.subjectChoice{width:100%;text-align:left;justify-content:space-between;overflow-wrap:anywhere;min-height:50px}
+.subjectChoice.active{color:var(--blue);background:var(--tint)}
+input.textAnswer{display:block;width:100%;background:var(--shade);font-size:1.1rem}
+@media(max-width:980px){.brand strong span{max-width:13vw}.brand img{width:36px;height:36px}.nav button{white-space:nowrap}}
+@media(max-width:699px){.brand strong span{max-width:30vw}.brand{gap:6px}.brand img{width:36px;height:36px}}
+@media(max-width:375px){.brand strong span{max-width:27vw}button.brand{gap:6px}#net{gap:4px;padding-inline:3px}}
+@media(min-width:700px) and (max-width:799px){.brand strong span{max-width:12vw}}
+
+
 /* 平板浏览和演算时，题面不参与原生选字。保留输入区和弹窗里的题号复制。 */
 :root[data-touch-ui] :is(#app,#header,#keyboard),
 :root[data-touch-ui] :is(#app,#header,#keyboard) :where(button,.math,.katex,.katex *,img,svg,canvas) {
