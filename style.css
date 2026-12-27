@@ -46,3 +46,65 @@ dialog{padding:0;border:1px solid var(--line);border-radius:23px;color:var(--ink
 @media(max-width:779px) and (min-width:700px){.headerStatus{display:inline}.nav button{padding-inline:12px}.nav svg{display:none}}
 .keys button{touch-action:manipulation}.keys .katex .vlist{overflow:visible}.keys button:has(.mop){min-height:52px}.keytabs button{white-space:nowrap}
 @media(min-width:851px) and (max-width:960px){.padtop>h3 svg{display:none}}
+
+.roundPicker{overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;position:relative;max-width:100%;min-width:158px;min-height:46px;color:var(--blue);background:var(--paper);border:1px solid var(--line);border-radius:15px;font-weight:550;padding:8px 13px;gap:10px;text-align:center;overflow-wrap:anywhere}
+.roundPicker select{appearance:none;-webkit-appearance:none;opacity:0;position:absolute;inset:0;width:100%;height:100%}
+.roundPicker span,.roundPicker svg{pointer-events:none}
+.roundPicker:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.scopeNote{margin:2px 4px 0}
+.statgrid>*{font-variant-numeric:tabular-nums}
+.statgrid button{display:block;padding:20px;text-align:left;color:var(--blue)}
+.statgrid button .caption,.runName svg{color:var(--blue)}
+.statgrid button:active,.runName:active{background:var(--tint)}
+.statgrid b{margin-top:3px;line-height:1.4}
+.runRow+.runRow{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.runName{padding:6px 10px 6px 0;text-align:left;min-width:0;justify-content:flex-start;gap:12px}
+.runName small{display:block;margin-top:3px;font-weight:400}
+.bars small{font-variant-numeric:tabular-nums;text-align:right;min-width:8.5em}
+.reportSearch{align-items:center;gap:16px;margin:20px 2px 0}
+.reportGrade{text-align:right;white-space:nowrap;font-size:.95rem}
+.reportItem>div{overflow-wrap:anywhere}
+.reportItem small{font-size:.875rem}
+@media(max-width:699px){
+ .statgrid button{padding:16px}
+ .roundPicker{min-width:0}
+ .bars small{min-width:0;font-size:.82rem}
+ .bars .row{font-size:.92rem;gap:7px}
+ .reportItem{gap:8px}
+ .reportItem>svg{display:none}
+ .reportSearch{gap:9px}
+ .reportSearch input{min-width:0}
+ .runRow{gap:2px}
+ .runRow>div{margin-left:auto}
+}
+@media(max-width:380px){
+ .roundPicker{padding-inline:9px;font-size:.9rem;gap:6px}
+ .scopeNote{align-items:flex-start;flex-wrap:nowrap}
+ .scopeNote .deleteRound{flex:none}
+ .statgrid button,.statgrid div{padding:14px}
+ .statgrid .caption{gap:2px}
+ .bars .row{flex-wrap:wrap;margin:14px 0}
+ .bars .row .track{order:1;flex-basis:100%}
+ .bars small{margin-left:auto}
+}
+.scopeNote{gap:4px}
+.scopeNote p{flex:1 1 240px}
+button.deleteRound{color:var(--bad);padding:6px;gap:6px;font-size:.94rem}
+button.deleteRound svg{height:18px;width:18px}
+button.deleteRound:hover:not(:disabled){background:var(--badbg)}
+button.danger,button.danger:hover:not(:disabled){background:var(--bad);color:var(--paper)}
+
+/* 平板浏览和演算时，题面不参与原生选字。保留输入区和弹窗里的题号复制。 */
+:root[data-touch-ui] :is(#app,#header,#keyboard),
+:root[data-touch-ui] :is(#app,#header,#keyboard) :where(button,.math,.katex,.katex *,img,svg,canvas) {
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+:root[data-touch-ui] :is(#app,#header,#keyboard) :is(input,textarea,select,math-field,[contenteditable]:not([contenteditable="false"])),
+:root[data-touch-ui] #modal :is([data-do="copy"],#dialogTitle) {
+  -webkit-touch-callout:default;
+  -webkit-user-select:text;
+  user-select:text;
+}
