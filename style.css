@@ -59,6 +59,16 @@ dialog{padding:0;border:1px solid var(--line);border-radius:23px;color:var(--ink
 @media(min-width:780px) and (max-width:980px){.headerStatus{display:inline}.nav button{padding-inline:10px}}
 @media(max-width:779px) and (min-width:700px){.headerStatus{display:inline}.nav button{padding-inline:12px}.nav svg{display:none}}
 .keys button{touch-action:manipulation}.keys .katex .vlist{overflow:visible}.keys button:has(.mop){min-height:52px}.keytabs button{white-space:nowrap}
+.feedback{scroll-margin-top:16px}
+.verify{min-width:0;grid-template-columns:minmax(0,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.verify .row small{flex:none}
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.decision{border:1px solid var(--line);color:var(--sub);padding:10px 4px}
+.decision[aria-pressed=true]{border-color:currentColor;font-weight:650}
+.decision.yes[aria-pressed=true]{background:var(--okbg);color:var(--ok)}
+.decision.no[aria-pressed=true]{background:var(--badbg);color:var(--bad)}
+.decision[aria-pressed=true] svg{stroke-width:3}
+.verify [role=alert]{color:var(--bad)}
 
 .roundPicker{overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;position:relative;max-width:100%;min-width:158px;min-height:46px;color:var(--blue);background:var(--paper);border:1px solid var(--line);border-radius:15px;font-weight:550;padding:8px 13px;gap:10px;text-align:center;overflow-wrap:anywhere}
 .roundPicker select{appearance:none;-webkit-appearance:none;opacity:0;position:absolute;inset:0;width:100%;height:100%}
