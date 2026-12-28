@@ -182,7 +182,8 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
 .topline .roundProgress{margin-left:auto;white-space:nowrap}
 .desk{
  flex:1;min-height:0;display:grid;align-items:stretch;
- grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 80%;gap:clamp(6px,1dvh,12px)
+ --space:clamp(6px,1dvh,12px);gap:var(--space);
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 80%
 }
 .desk .problem,.desk .padarea{position:relative;top:auto;min-height:0;height:auto;width:100%;overflow:hidden}
 .desk .problem{padding:0;container-type:size}
@@ -192,21 +193,32 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
  margin:0;border-radius:0;overflow:hidden
 }
 .problem .stem:focus-visible{outline-offset:-4px}
-.problem .stem svg{color:var(--blue)}
+.problem .stem>svg{color:var(--blue)}
 .prompt{min-width:0;max-height:100%;overflow:hidden}
 
-.prompt .math,.problem .option .math{overflow:hidden;pointer-events:none}
+.prompt .math{overflow:hidden;pointer-events:none}
 .prompt .math.block{display:inline-block;margin:0;padding:4px 0}
 .prompt .katex{font-size:1.16em}
-.problem .options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 14px 8px}
-.problem .option{min-height:44px;min-width:0;padding:2px 9px;gap:8px;border-radius:12px;line-height:1.2}
-.problem .option .rich{font-size:1rem;line-height:1.3}
-.problem .option .math{padding:1px}
+/* 选择题至少保留原题面高度，长题按内容增高，极矮窗口只滚动题面。 */
+.desk:has(.problem[data-layout]){
+ grid-template-rows:clamp(calc(20% - var(--space)),var(--choice-height),max(45%,100% - 190px)) minmax(0,1fr)
+}
+.desk .problem[data-layout]{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+ align-content:safe center;align-items:center;overflow:auto;overscroll-behavior:contain
+}
+.desk .problem[data-layout=side]{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.problem[data-layout] .stem{min-height:44px;line-height:1.45;overflow:visible;touch-action:pan-x pan-y}
+.problem[data-layout] .prompt{max-height:none;padding-block:4px;overflow:visible}
+.problem .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 9px 8px}
+.problem[data-layout=side] .options{padding:4px 9px 4px 0}
+.problem[data-layout=single] .options{grid-template-columns:minmax(0,1fr)}
+.problem .option{min-height:44px;min-width:0;padding:3px 8px;gap:7px;border-radius:12px;line-height:1.2}
+.problem .option .rich{font-size:1rem;line-height:1.4}
+.problem .option .math{padding:1px;overflow:visible;pointer-events:none}
 .problem .letter{width:27px;height:27px;font-size:.94rem}
-.problem .option svg{display:none}
-.problem .option .katex{font-size:1em}
-.problem .options[hidden]{display:none}
-.desk:has(.problem .options:not([hidden])) [data-do=showChoices]{display:none}
+.problem .option>svg{display:none}
+.problem .option .katex{font-size:1.06em}
 .padarea .padtop{min-height:54px;padding:5px 12px;justify-content:flex-start;gap:14px}
 .padarea .quick{margin-left:auto;gap:10px;white-space:nowrap}
 .quick button{font-size:.95rem;gap:6px}
@@ -232,6 +244,8 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
 .reader .solution{padding:14px 0}
 .reader .correctans{padding:12px 0}
 @media(max-width:930px){
+ .desk .problem[data-layout=side]{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+ .problem[data-layout=side] .option{padding-inline:5px;gap:4px}
  .padarea .padtop{gap:6px;padding-inline:8px}
  .padarea .quick{gap:6px}
  .quick .primary,.quick .soft{padding-inline:10px}
@@ -294,11 +308,20 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
 .problem.truncated .prompt{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
 .problem.truncated .stem{touch-action:pan-x pan-y}
 .problem .stem>svg{flex:none;width:18px}
-.problem .options{gap:4px;padding:0 7px 4px}
-.problem .option{padding-inline:5px;gap:4px}
 @media(max-width:560px){
+ .problem .options{gap:4px;padding:0 7px 6px}
+ .problem .option{padding-inline:5px;gap:4px}
  .problem.dense .prompt{padding-block:3px}
  .problem.dense .stem{padding-inline:7px;line-height:1.25}
  .problem.dense .stem>svg,.problem.dense .prompt>br{display:none}
  .problem.dense .prompt .katex{font-size:1.02em}
+}
+
+@media(max-width:560px) and (max-height:700px){
+ .problem[data-layout] .stem{line-height:1.3;font-size:1rem;padding-block:0}
+ .problem[data-layout] .prompt{padding-block:2px}
+ .problem[data-layout] .prompt .katex{font-size:1.04em}
+ .problem[data-layout] .prompt .math{padding-block:0}
+ .problem[data-layout] .option{padding-block:1px}
+ .problem[data-layout] .option .katex{font-size:1em}
 }
