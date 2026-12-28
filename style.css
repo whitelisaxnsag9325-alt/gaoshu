@@ -161,62 +161,123 @@ input.textAnswer{display:block;width:100%;background:var(--shade);font-size:1.1r
   user-select:text;
 }
 
-.reader{min-width:0;overflow-wrap:anywhere}
-dialog:has(.reader){max-width:min(880px,calc(100vw - 24px))}
-dialog:has(.reader) .dialoghead{position:sticky;top:0;z-index:2;background:var(--paper)}
-.reader .stem p{margin:8px 0}
 .steps{grid-template-columns:minmax(0,1fr);gap:4px}
 .steps label{align-items:flex-start;line-height:1.85;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .steps label span{min-width:0;overflow-wrap:anywhere}
 .steps input{margin:4px 0 0}
 .steps input:checked+span{color:var(--ok)}
-.padtop [data-do=reader]{color:var(--blue)}
-@media(max-width:699px){.padtop [data-do=reader]{display:none}}
-@media(min-width:700px){
- .padtop .padNav{margin-right:auto}
- .problem .stem{text-wrap:pretty}
- .problem .stem .math:only-child{max-width:100%}
- .problem .decisions{grid-template-columns:1fr}
- .problem .steps{margin-bottom:18px}
- .problem .steps h3{font-size:1rem}
- .problem .verify button{padding-inline:3px}
- .desk{
-  --desk-h:max(290px,calc(100dvh - 144px - env(safe-area-inset-top) - var(--foot)));
-  grid-template-columns:minmax(0,1fr) 80%;gap:clamp(7px,1vw,14px)
- }
- #header:has(+main .desk){height:72px}
- .topline{min-height:48px;margin-bottom:10px;flex-wrap:wrap}
- .desk .padarea{position:sticky;top:8px;height:var(--desk-h);min-height:0}
- .desk .problem{min-height:var(--desk-h);padding:clamp(8px,1vw,16px);overflow-wrap:anywhere}
- .problem .qhead{gap:2px;flex-wrap:wrap;margin-bottom:10px}
- .problem .qhead .row{gap:4px;flex-wrap:wrap}
- .qhead .row:last-child{margin-left:auto}
- .qhead .tag,.qhead .idtag{padding-inline:5px}
- .problem .stem{font-size:1.04rem;line-height:1.85;margin-bottom:16px}
- .problem .stem .katex{font-size:1.14em}
- .problem :is(.option,.rich,.solution,.correctans){font-size:1rem;line-height:1.8}
- .problem :is(.fields,.options,.rubric){grid-template-columns:minmax(0,1fr)}
- .problem .options{gap:8px}
- .problem .option{min-width:0;gap:6px;padding:8px 6px;min-height:52px;border-radius:12px}
- .option .letter{width:25px;height:25px;font-size:.9rem}
- .option>svg{display:none}
- .problem .result{padding:10px;gap:6px}
- .problem .result strong{font-size:1rem;gap:5px}
- .problem :is(.row,.spread,.decisions,.skip){flex-wrap:wrap;min-width:0}
- .problem .foot{gap:10px;padding-top:16px}
- .problem .foot .primary{width:100%;min-width:0;padding:10px 4px;gap:4px}
- .problem .skip{gap:2px;justify-content:center}
- .problem .skip button{padding-inline:2px;gap:5px}
- .problem .notice{padding:8px}
+/* 练习桌只占剩余视窗，题目与草稿都横向通栏。 */
+body:has(.desk){
+ height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+ padding-bottom:calc(10px + var(--foot))
 }
-@media(min-width:700px) and (max-width:980px){
- .problem .qhead .row:first-child{font-size:.9rem}
- .problem .qhead:has(.idtag) .row:last-child{width:100%;justify-content:space-between}
- .problem .qhead:not(:has(.idtag)) .row:first-child{flex-direction:column;gap:0}
- .desk .problem .foot .primary svg{display:none}
- .problem .steps label{display:block}
- .steps label input{float:left;margin-right:6px}
- .problem .result strong svg{display:none}
- .problem .result{padding:6px}
- .problem .skip{flex-direction:column}
+body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
+#app:has(.desk){display:flex;flex:1;flex-direction:column;width:100%;min-height:0;margin:0 auto}
+#app:has(.desk) .topline{flex:none;min-height:44px;gap:12px;margin:2px 4px 8px;flex-wrap:nowrap}
+.exercise{min-width:0;gap:2px}
+.exercise h1{font-size:1.19rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topline .qhead{margin:0;gap:12px;flex-wrap:nowrap}
+.qhead .row{gap:5px;white-space:nowrap}
+.qhead .idtag{padding-inline:4px}
+.topline .roundProgress{margin-left:auto;white-space:nowrap}
+.desk{
+ flex:1;min-height:0;display:grid;align-items:stretch;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 80%;gap:clamp(6px,1dvh,12px)
+}
+.desk .problem,.desk .padarea{position:relative;top:auto;min-height:0;height:auto;width:100%;overflow:hidden}
+.desk .problem{padding:0;container-type:size}
+.problem .stem{
+ width:100%;flex:1;min-height:0;gap:14px;justify-content:space-between;
+ padding:4px clamp(12px,2vw,28px);text-align:left;line-height:1.62;font-size:1.14rem;
+ margin:0;border-radius:0;overflow:hidden
+}
+.problem .stem:focus-visible{outline-offset:-4px}
+.problem .stem svg{color:var(--blue)}
+.prompt{min-width:0;max-height:100%;overflow:hidden}
+.problem.truncated .prompt{mask-image:linear-gradient(to right,black calc(100% - 18px),transparent)}
+.prompt .math,.problem .option .math{overflow:hidden;pointer-events:none}
+.prompt .math.block{display:inline-block;margin:0;padding:4px 0}
+.prompt .katex{font-size:1.16em}
+.problem .options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 14px 8px}
+.problem .option{min-height:44px;min-width:0;padding:2px 9px;gap:8px;border-radius:12px;line-height:1.2}
+.problem .option .rich{font-size:1rem;line-height:1.3}
+.problem .option .math{padding:1px}
+.problem .letter{width:27px;height:27px;font-size:.94rem}
+.problem .option svg{display:none}
+.problem .option .katex{font-size:1em}
+.problem .options[hidden]{display:none}
+.desk:has(.problem .options:not([hidden])) [data-do=showChoices]{display:none}
+.padarea .padtop{min-height:54px;padding:5px 12px;justify-content:flex-start;gap:14px}
+.padarea .quick{margin-left:auto;gap:10px;white-space:nowrap}
+.quick button{font-size:.95rem;gap:6px}
+.quick .primary{min-height:44px;padding:9px 16px;border-radius:13px}
+.quick [data-do=known]{color:var(--ok)}
+.padarea .padbottom{padding:4px 12px}
+/* 只有弹窗正文可滚动，关闭、确认、下一题始终可见。 */
+#questionDialog{
+ width:min(920px,calc(100vw - 28px));max-width:none;max-height:min(88dvh,calc(100dvh - 24px - var(--foot)));
+ overflow:hidden;overscroll-behavior:contain
+}
+#questionDialog[open]{display:flex;flex-direction:column}
+#questionDialog .dialoghead{flex:none;padding:10px 14px 8px 24px;border-bottom:1px solid var(--line)}
+#questionDialog .foot{flex:none;padding:10px 22px;border-top:1px solid var(--line);margin:0;flex-wrap:nowrap}
+#questionDialog .foot .primary{flex:none;min-height:44px;min-width:102px;padding:9px 14px}
+.reader{min-width:0;min-height:0;position:relative;overflow:auto;overscroll-behavior:contain;padding:16px 24px;overflow-wrap:anywhere}
+.reader .stem{margin:0 0 12px;font-size:1.18rem}
+.reader .feedback{margin:0}
+.reader .fields:not(:empty),.reader .options{margin-bottom:16px}
+.reader .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reader .steps{margin-bottom:18px}
+.reader .result{padding:10px 14px}
+.reader .solution{padding:14px 0}
+.reader .correctans{padding:12px 0}
+@media(max-width:930px){
+ .padarea .padtop{gap:6px;padding-inline:8px}
+ .padarea .quick{gap:6px}
+ .quick .primary,.quick .soft{padding-inline:10px}
+ .quick [data-do=known] svg,.quick [data-do=skip] svg{display:none}
+ .roundProgress .track{width:9vw;min-width:50px}
+ .problem .stem{font-size:1.04rem}
+}
+@media(max-width:699px){
+ body:has(.desk) #header{height:auto;padding:4px 0;gap:3px}
+ #app:has(.desk) .topline{gap:5px;margin:0 0 4px}
+ .topline .qhead,.topline .qhead .row,.topline .exercise{gap:1px}
+ .topline .exercise h1{font-size:1rem}
+ .topline .roundProgress{font-size:.87rem}
+ .roundProgress .track,.roundProgress .caption,.qhead small{display:none}
+ .topline .tag{font-size:.8rem;padding:4px 6px}
+ .padarea .padtop{padding:4px 6px;gap:3px}
+ .padarea .quick{order:-1;width:100%;justify-content:space-around}
+ .padarea .tools{margin-left:auto}
+ .padarea .padbottom{padding:2px 6px;flex-wrap:nowrap}
+ .quick button,.quick .primary{font-size:.9rem;padding:4px 7px}
+ .reader{padding:12px 14px}
+ .reader .options{grid-template-columns:minmax(0,1fr)}
+ #questionDialog .dialoghead{padding:4px 8px 4px 14px}
+ #questionDialog .foot{padding:6px 10px;gap:5px}
+ #questionDialog .foot .primary{min-width:92px;padding:6px 10px}
+ #questionDialog .foot svg{display:none}
+ .problem .stem{padding:2px 10px;gap:6px;line-height:1.5}
+}
+@media(max-width:390px){
+ .topline .exercise h1{display:none}
+ .topline .exercise{min-width:44px}
+ .padarea .padbottom button{padding-inline:4px}
+ .padarea .padbottom .row{gap:2px}
+}
+@media(max-height:520px){
+ body:has(.desk) #header{height:50px;flex-wrap:nowrap;gap:3px;padding:0}
+ body:has(.desk) .nav{width:auto;order:0;flex:1;max-width:365px;padding:1px}
+ body:has(.desk) .nav button{padding:4px 2px;font-size:.86rem}
+ body:has(.desk) .nav svg,body:has(.desk) .headerStatus{display:none}
+ #app:has(.desk) .topline{margin-block:0}
+ .padarea .padtop,.padarea .padbottom{padding-block:0;min-height:44px}
+ .problem .stem{padding-block:0;font-size:1rem}
+ .prompt .math{padding-block:0}
+ #questionDialog{max-height:94dvh}
+}
+@media(max-height:520px) and (min-width:565px) and (max-width:699px){
+ .padarea .quick{order:0;width:auto;gap:2px}
+ .padarea .quick button{padding-inline:4px}
 }
