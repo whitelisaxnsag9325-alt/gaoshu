@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<meta name="application-version" content="1.0.0.0.3">
+<meta name="application-version" content="1.0.0.0.4">
 <title>更新练习本</title>
 <style>
 :root{color-scheme:light dark;--bg:#f1f4f8;--fg:#182335;--blue:#1459bd;--text:#576477;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
@@ -15,33 +15,46 @@ button{background:var(--blue);color:var(--bg)}[hidden]{display:none}
 </head>
 <body>
 <main><img src="./icon-192.png" alt="" width="78" height="78">
-<h1>更新练习本</h1><p>软件版本 1.0.0.0.3</p>
-<p role="status" id="info">正在下载并核对离线资源…</p>
+<h1>更新练习本</h1><p>软件版本 1.0.0.0.4</p>
+<p role="status" id="info">正在检查本机版本…</p>
 <p>本次更新保留这台设备上的题库、笔迹和学习进度。</p>
 <div id="retry" hidden><button onclick="location.reload()">重试</button><a href="./">返回练习本</a></div>
 </main>
 <script>
-const release='1.0.0.0.3',sw=navigator.serviceWorker;
+const release='1.0.0.0.4',sw=navigator.serviceWorker;
 function verify(worker){
  return new Promise(resolve=>{
   const channel=new MessageChannel();
-  const timer=setTimeout(()=>{channel.port1.close();resolve(false)},3500);
+  const timer=setTimeout(()=>{channel.port1.close();resolve(false)},8000);
   channel.port1.onmessage=({data})=>{clearTimeout(timer);channel.port1.close();resolve(data.ok&&data.release===release)};
   try{worker.postMessage('verify',[channel.port2])}catch{clearTimeout(timer);resolve(false)}
  })
 }
 async function install(){
+ const worker=sw.controller;
+ if(worker&&new URL(worker.scriptURL).searchParams.get('v')===release&&await verify(worker))return;
+ document.getElementById('info').textContent='正在下载并核对更新…';
  const reg=await sw.register('./sw.js?v='+release,{scope:'./',updateViaCache:'none'});
- if(!reg.installing)await reg.update();
- for(;;){
-  const worker=sw.controller;
-  if(worker&&worker.state==='activated'&&await verify(worker))return;
-  await new Promise(r=>setTimeout(r,400))
- }
+ const next=reg.installing||reg.waiting||reg.active;
+ await new Promise((resolve,reject)=>{
+  function changed(){
+   if(next.state==='activated'&&sw.controller===next)finish(true);
+   else if(next.state==='redundant')finish(false)
+  }
+  function finish(ok){
+   sw.removeEventListener('controllerchange',changed);
+   next.removeEventListener('statechange',changed);
+   ok?resolve():reject()
+  }
+  sw.addEventListener('controllerchange',changed);
+  next.addEventListener('statechange',changed);
+  changed()
+ });
+ if(!await verify(next))throw Error('资源未就绪')
 }
 (async()=>{
  try{
-  await Promise.race([install(),new Promise((_,reject)=>setTimeout(reject,90000))]);
+  await Promise.race([install(),new Promise((_,reject)=>setTimeout(reject,60000))]);
   document.getElementById('info').textContent='更新完成，正在打开练习本…';
   location.replace('./')
  }catch{
