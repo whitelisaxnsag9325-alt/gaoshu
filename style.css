@@ -160,3 +160,63 @@ input.textAnswer{display:block;width:100%;background:var(--shade);font-size:1.1r
   -webkit-user-select:text;
   user-select:text;
 }
+
+.reader{min-width:0;overflow-wrap:anywhere}
+dialog:has(.reader){max-width:min(880px,calc(100vw - 24px))}
+dialog:has(.reader) .dialoghead{position:sticky;top:0;z-index:2;background:var(--paper)}
+.reader .stem p{margin:8px 0}
+.steps{grid-template-columns:minmax(0,1fr);gap:4px}
+.steps label{align-items:flex-start;line-height:1.85;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.steps label span{min-width:0;overflow-wrap:anywhere}
+.steps input{margin:4px 0 0}
+.steps input:checked+span{color:var(--ok)}
+.padtop [data-do=reader]{color:var(--blue)}
+@media(max-width:699px){.padtop [data-do=reader]{display:none}}
+@media(min-width:700px){
+ .padtop .padNav{margin-right:auto}
+ .problem .stem{text-wrap:pretty}
+ .problem .stem .math:only-child{max-width:100%}
+ .problem .decisions{grid-template-columns:1fr}
+ .problem .steps{margin-bottom:18px}
+ .problem .steps h3{font-size:1rem}
+ .problem .verify button{padding-inline:3px}
+ .desk{
+  --desk-h:max(290px,calc(100dvh - 144px - env(safe-area-inset-top) - var(--foot)));
+  grid-template-columns:minmax(0,1fr) 80%;gap:clamp(7px,1vw,14px)
+ }
+ #header:has(+main .desk){height:72px}
+ .topline{min-height:48px;margin-bottom:10px;flex-wrap:wrap}
+ .desk .padarea{position:sticky;top:8px;height:var(--desk-h);min-height:0}
+ .desk .problem{min-height:var(--desk-h);padding:clamp(8px,1vw,16px);overflow-wrap:anywhere}
+ .problem .qhead{gap:2px;flex-wrap:wrap;margin-bottom:10px}
+ .problem .qhead .row{gap:4px;flex-wrap:wrap}
+ .qhead .row:last-child{margin-left:auto}
+ .qhead .tag,.qhead .idtag{padding-inline:5px}
+ .problem .stem{font-size:1.04rem;line-height:1.85;margin-bottom:16px}
+ .problem .stem .katex{font-size:1.14em}
+ .problem :is(.option,.rich,.solution,.correctans){font-size:1rem;line-height:1.8}
+ .problem :is(.fields,.options,.rubric){grid-template-columns:minmax(0,1fr)}
+ .problem .options{gap:8px}
+ .problem .option{min-width:0;gap:6px;padding:8px 6px;min-height:52px;border-radius:12px}
+ .option .letter{width:25px;height:25px;font-size:.9rem}
+ .option>svg{display:none}
+ .problem .result{padding:10px;gap:6px}
+ .problem .result strong{font-size:1rem;gap:5px}
+ .problem :is(.row,.spread,.decisions,.skip){flex-wrap:wrap;min-width:0}
+ .problem .foot{gap:10px;padding-top:16px}
+ .problem .foot .primary{width:100%;min-width:0;padding:10px 4px;gap:4px}
+ .problem .skip{gap:2px;justify-content:center}
+ .problem .skip button{padding-inline:2px;gap:5px}
+ .problem .notice{padding:8px}
+}
+@media(min-width:700px) and (max-width:980px){
+ .problem .qhead .row:first-child{font-size:.9rem}
+ .problem .qhead:has(.idtag) .row:last-child{width:100%;justify-content:space-between}
+ .problem .qhead:not(:has(.idtag)) .row:first-child{flex-direction:column;gap:0}
+ .desk .problem .foot .primary svg{display:none}
+ .problem .steps label{display:block}
+ .steps label input{float:left;margin-right:6px}
+ .problem .result strong svg{display:none}
+ .problem .result{padding:6px}
+ .problem .skip{flex-direction:column}
+}
