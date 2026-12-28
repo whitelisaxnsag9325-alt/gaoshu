@@ -55,7 +55,7 @@ dialog{padding:0;border:1px solid var(--line);border-radius:23px;color:var(--ink
 @media(max-width:850px){.library.addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:355px){.keys.numeric{grid-template-columns:repeat(6,minmax(0,1fr))}.nav button{font-size:.88rem}.keys{grid-template-columns:repeat(6,minmax(0,1fr))}.brand{gap:6px}}
 @media(min-width:851px){.padarea{max-height:calc(100dvh - 24px)}}
-.skip{text-align:right}.skip button{font-size:.92rem;color:var(--sub);font-weight:450;padding:6px 0}.qhead{flex-wrap:wrap}#message{margin-top:12px}
+.skip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}.skip button{font-size:.92rem;color:var(--sub);font-weight:450;padding:6px 0}.qhead{flex-wrap:wrap}#message{margin-top:12px}
 @media(min-width:780px) and (max-width:980px){.headerStatus{display:inline}.nav button{padding-inline:10px}}
 @media(max-width:779px) and (min-width:700px){.headerStatus{display:inline}.nav button{padding-inline:12px}.nav svg{display:none}}
 .keys button{touch-action:manipulation}.keys .katex .vlist{overflow:visible}.keys button:has(.mop){min-height:52px}.keytabs button{white-space:nowrap}
@@ -71,7 +71,8 @@ dialog{padding:0;border:1px solid var(--line);border-radius:23px;color:var(--ink
 .verify [role=alert]{color:var(--bad)}
 button.deferredLink{width:100%;margin-top:16px;padding:13px 20px;min-height:62px;font-size:1.06rem}
 button.deferredLink:hover:not(:disabled){background:var(--tint)}
-.skip button[data-do=skip]{padding:6px 10px;color:var(--blue);margin-top:4px}
+.skip button[data-do=skip],.skip button[data-do=known]{padding:6px 8px;color:var(--blue)}
+.skip button[data-do=known]{color:var(--ok)}
 @media(max-width:540px){button.deferredLink{padding:10px 14px}}
 .pickMarked{max-height:44dvh;overflow:auto;overscroll-behavior:contain}
 .pickMarked small{display:block;margin-top:3px}
