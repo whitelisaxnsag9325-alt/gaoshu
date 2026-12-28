@@ -194,7 +194,7 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
 .problem .stem:focus-visible{outline-offset:-4px}
 .problem .stem svg{color:var(--blue)}
 .prompt{min-width:0;max-height:100%;overflow:hidden}
-.problem.truncated .prompt{mask-image:linear-gradient(to right,black calc(100% - 18px),transparent)}
+
 .prompt .math,.problem .option .math{overflow:hidden;pointer-events:none}
 .prompt .math.block{display:inline-block;margin:0;padding:4px 0}
 .prompt .katex{font-size:1.16em}
@@ -280,4 +280,25 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
 @media(max-height:520px) and (min-width:565px) and (max-width:699px){
  .padarea .quick{order:0;width:auto;gap:2px}
  .padarea .quick button{padding-inline:4px}
+}
+.draftLink{width:100%;padding:15px 18px;color:var(--ink);font-size:1.02rem}
+.draftLink .row:first-child svg{color:var(--blue)}
+.problem .stem{gap:6px;padding-inline:clamp(8px,1.2vw,18px)}
+.problem .prompt{flex:1;padding-block:8px;white-space:normal;overflow-wrap:anywhere}
+.problem .prompt .math{padding:2px 1px;overflow:visible}
+.problem.compact .stem{line-height:1.38;padding-block:1px}
+.problem.compact .prompt .math{display:inline;white-space:normal;overflow:visible;vertical-align:baseline;padding:0 1px}
+.problem.compact .prompt .katex,.problem.compact .prompt .katex-display{display:inline;white-space:normal;text-align:left}
+.problem.compact .prompt .katex{font-size:1.08em}
+.problem.dense .stem{font-size:max(15px,.96rem);line-height:1.28}
+.problem.truncated .prompt{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
+.problem.truncated .stem{touch-action:pan-x pan-y}
+.problem .stem>svg{flex:none;width:18px}
+.problem .options{gap:4px;padding:0 7px 4px}
+.problem .option{padding-inline:5px;gap:4px}
+@media(max-width:560px){
+ .problem.dense .prompt{padding-block:3px}
+ .problem.dense .stem{padding-inline:7px;line-height:1.25}
+ .problem.dense .stem>svg,.problem.dense .prompt>br{display:none}
+ .problem.dense .prompt .katex{font-size:1.02em}
 }
