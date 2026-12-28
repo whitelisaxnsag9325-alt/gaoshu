@@ -69,6 +69,14 @@ dialog{padding:0;border:1px solid var(--line);border-radius:23px;color:var(--ink
 .decision.no[aria-pressed=true]{background:var(--badbg);color:var(--bad)}
 .decision[aria-pressed=true] svg{stroke-width:3}
 .verify [role=alert]{color:var(--bad)}
+button.deferredLink{width:100%;margin-top:16px;padding:13px 20px;min-height:62px;font-size:1.06rem}
+button.deferredLink:hover:not(:disabled){background:var(--tint)}
+.skip button[data-do=skip]{padding:6px 10px;color:var(--blue);margin-top:4px}
+@media(max-width:540px){button.deferredLink{padding:10px 14px}}
+.pickMarked{max-height:44dvh;overflow:auto;overscroll-behavior:contain}
+.pickMarked small{display:block;margin-top:3px}
+.pickMarked label{padding:6px 2px;border-bottom:1px solid var(--line)}
+.pickMarked input:disabled+span{color:var(--sub)}
 
 .roundPicker{overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;position:relative;max-width:100%;min-width:158px;min-height:46px;color:var(--blue);background:var(--paper);border:1px solid var(--line);border-radius:15px;font-weight:550;padding:8px 13px;gap:10px;text-align:center;overflow-wrap:anywhere}
 .roundPicker select{appearance:none;-webkit-appearance:none;opacity:0;position:absolute;inset:0;width:100%;height:100%}
