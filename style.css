@@ -124,6 +124,35 @@ button.deleteRound{color:var(--bad);padding:6px;gap:6px;font-size:.94rem}
 button.deleteRound svg{height:18px;width:18px}
 button.deleteRound:hover:not(:disabled){background:var(--badbg)}
 button.danger,button.danger:hover:not(:disabled){background:var(--bad);color:var(--paper)}
+#roundAdd{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+#addTarget{width:100%;font-weight:550}
+.numberBox{position:relative;margin-top:6px}
+#numberSearch{display:block;min-height:64px;max-height:120px;line-height:1.45;background:var(--shade);padding:10px 46px 10px 12px;resize:none}
+.numberBox button{position:absolute;top:1px;right:1px}
+#numberWarning{overflow-wrap:anywhere;max-height:3.2em;overflow:auto}
+#numberRows{margin:0;display:block;height:clamp(128px,calc(86dvh - 362px),380px);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--line)}
+#numberRows label{padding:10px 6px;border-radius:10px;line-height:1.4;min-height:56px}
+#numberRows label:has(:checked){background:var(--tint)}
+#numberRows label:has(:disabled){cursor:default;color:var(--sub)}
+#numberRows label>span{flex:1;min-width:0;overflow-wrap:anywhere}
+#numberRows label>small{font-size:.8rem;max-width:6em;text-align:right}
+#numberRows span small{display:block;margin-top:3px;font-size:.82rem}
+#numberRows input{margin:0;padding:0}
+#numberRows p{padding:16px;text-align:center}
+#roundAdd button.text:disabled{color:var(--sub)}
+.numberBar{padding-top:6px}
+#roundAdd button.primary{min-height:46px;padding:9px 18px}
+#modal:has(#roundAdd){max-height:94dvh;max-width:min(580px,calc(100vw - 20px))}
+@media(max-width:500px),(max-height:600px){
+ #modal:has(#roundAdd) .dialoghead{padding:5px 8px 0 16px}
+ #modal:has(#roundAdd) .dialogbody{padding:4px 14px 14px}
+ #roundAdd{gap:3px}
+ #roundAdd button.primary{padding:9px 12px}
+ #numberRows{height:clamp(108px,calc(90dvh - 330px),340px)}
+ #numberRows label{gap:7px}
+ #numberRows label>small{max-width:4em}
+ .topline [data-do=pickNumbers]{padding-inline:8px;gap:4px;font-size:.94rem}
+}
 
 button.brand{padding:0;gap:10px;min-width:0;text-align:left;justify-content:flex-start;line-height:1.2;border-radius:11px}
 button.brand:hover:not(:disabled){background:transparent}
