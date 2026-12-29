@@ -353,3 +353,93 @@ body:has(.desk) #header{width:100%;flex:none;height:66px;margin:0 auto}
  .problem[data-layout] .option{padding-block:1px}
  .problem[data-layout] .option .katex{font-size:1em}
 }
+
+/* 文字型选择题默认让出草稿区，选项每行一项。展开时仍使用原有的手写、保存和回看。 */
+#app:has(.desk.reading){max-width:980px}
+.desk.reading{display:flex;flex-direction:column;min-width:0;gap:0}
+.desk.reading .problem{flex:0 1 auto;display:block;overflow:auto;overscroll-behavior:contain;container-type:normal;padding:clamp(18px,3.4vh,38px) clamp(20px,4vw,48px);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.readingInfo{flex-wrap:wrap;gap:5px;font-weight:500}
+.desk.reading .stem{padding:15px 0 22px;line-height:1.7;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;touch-action:pan-y;overflow:visible;gap:12px}
+.reading .stem .prompt{padding:0;max-height:none;overflow:visible;white-space:pre-line}
+.reading .stem>svg{align-self:flex-start;margin-top:.4em}
+.reading .options,.reading+#questionDialog .options{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}
+.reading .option,.reading+#questionDialog .option{min-height:60px;padding:12px 17px;gap:16px;border-radius:15px}
+.reading .option .rich,.reading+#questionDialog .option .rich{font-size:1.09rem;line-height:1.65}
+.reading .option>svg{display:block}
+.reading .letter,.reading+#questionDialog .letter{width:32px;height:32px;background:var(--bg);font-size:1rem}
+.option[aria-pressed] .letter{border-radius:9px}
+button.option[aria-pressed=true]:not(:disabled){background:var(--tint);color:var(--blue);border-color:var(--blue)}
+.option[aria-pressed=true]:not(:disabled) .letter{background:var(--blue);color:var(--paper)}
+.option.omitted{border-style:dashed}
+.option.omitted small{color:var(--ok);white-space:nowrap}
+.desk.reading .padarea{flex:none;border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+.desk.reading .padtop{padding:10px clamp(12px,2vw,26px)}
+.reading .padtop .quick{flex:1;gap:9px}
+.reading .paperToggle{margin-right:auto}
+.reading:not(.withPaper) :is(.padNav,.tools,.paperViewport,.padbottom){display:none}
+.reading:not(.withPaper) .padtop{border-bottom:0}
+.desk.reading.withPaper .problem{max-height:53%}
+.desk.reading.withPaper .padarea{flex:1 0 min(45%,230px)}
+.reading.withPaper .padtop{padding-block:4px}
+.reading.withPaper .quick{justify-content:flex-end}
+.guide h3:not(:first-child){margin-top:20px}
+.guide ul{padding:0;list-style:none;margin:0 0 14px}
+.guide li{border-bottom:1px solid var(--line);padding:10px 0}
+.guide li:first-child{padding-top:0}
+.guide li p{color:var(--sub);font-size:.98em}
+.guide .cue{background:var(--tint);border-radius:12px;padding:12px 16px;color:var(--blue)}
+.compareAnswer{display:flex;flex-wrap:wrap;gap:2px 26px;font-variant-numeric:tabular-nums}
+.compareAnswer span{max-width:100%;overflow-wrap:anywhere}
+.compareAnswer span:last-child{color:var(--ok);font-weight:600}
+.courseSets .tile{min-height:108px;gap:10px;padding:16px 19px}
+.courseSets .tile:first-child{background:var(--blue);color:var(--paper)}
+.courseSets .tile:first-child .caption{color:inherit}
+.chapterList .item{padding-block:15px}
+.chapterList .code{font-weight:600;letter-spacing:.04em}
+.chapterList small{white-space:nowrap;margin:0}
+.items .item .questionSample{color:var(--ink);line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-width:700px) and (max-width:980px){
+ .brand strong span{max-width:16vw}
+ .reading.withPaper .padtop{gap:2px}
+ .reading.withPaper .quick button{padding-inline:7px;gap:3px}
+ .reading.withPaper .quick svg{display:none}
+}
+@media(max-width:699px){
+ .brand strong span{max-width:36vw}
+ .reading .option,.reading+#questionDialog .option{padding:11px 12px;min-height:54px;gap:10px}
+ .reading .options,.reading+#questionDialog .options{gap:9px}
+ .reading .option .rich,.reading+#questionDialog .option .rich{font-size:1rem;line-height:1.55}
+ .desk.reading .problem{padding:18px 14px}
+ .desk.reading .stem{padding:14px 0 18px;line-height:1.65}
+ .readingInfo small{font-size:.81rem}
+ .reading .letter,.reading+#questionDialog .letter{width:28px;height:28px;font-size:.94rem}
+ .reading .option>svg,.reading .quick svg{display:none}
+ .desk.reading .padtop{padding:6px 8px}
+ .reading .padtop .quick{gap:3px;flex:0 0 100%;justify-content:space-between}
+ .reading .quick button{font-size:.9rem}
+ .courseSets .tile{padding:13px;min-height:110px}
+ .courseSets .tile .row{flex-direction:row;align-items:center;gap:7px}
+ .courseSets .glyph{width:30px;height:30px;border-radius:9px}
+ .courseSets .glyph svg{width:18px}
+ .courseSets .tile h3{font-size:1rem}
+ .courseSets .caption{font-size:.84rem}
+}
+@media(max-width:374px){
+ .reading .quick button,.reading .quick .primary{padding-inline:4px;font-size:.84rem;min-width:41px}
+ .reading .padtop .quick{gap:0}
+ .courseSets .tile{padding:10px}
+ .courseSets .tile .row{flex-direction:column;align-items:start}
+ #app:has(.reading) .topline .qhead{gap:1px}
+ #app:has(.reading) .topline .tag{padding-inline:4px}
+}
+@media(max-height:540px){
+ .desk.reading .problem{padding-block:12px}
+ .desk.reading .stem{padding-block:5px 12px}
+ .desk.reading.withPaper .problem{max-height:38%}
+ .desk.reading.withPaper .padtop .quick{flex:1;order:0;gap:0;width:auto}
+ .desk.reading.withPaper .quick button{padding-inline:4px}
+ .desk.reading.withPaper .padtop{gap:2px}
+ .desk.reading.withPaper .tools{margin-left:0}
+ .desk.reading.withPaper .padarea{flex:1 0 min(57%,185px)}
+ .reading.withPaper .padtop,.reading.withPaper .padbottom{padding-block:0}
+}
